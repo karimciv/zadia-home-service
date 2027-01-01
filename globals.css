@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0b6b4f;
+  --color-brand-dark: #084f3a;
+  --color-brand-soft: #eaf4f0;
+  --color-accent: #f59e0b;
+  --color-ink: #1c2a25;
+  --color-muted: #52625b;
+  --color-line: #dbe6e1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer components {
+  .carte { @apply rounded-2xl border border-line p-5; }
+  .etiquette { @apply block text-sm font-semibold; }
+  .champ { @apply mt-1 block w-full rounded-lg border border-line bg-white px-3 py-2 text-base font-normal; }
+  .bouton { @apply cursor-pointer rounded-full bg-brand px-5 py-2.5 font-bold text-white hover:bg-brand-dark disabled:opacity-50; }
+  .bouton-secondaire { @apply cursor-pointer rounded-full border border-line px-5 py-2.5 font-semibold hover:bg-brand-soft disabled:opacity-50; }
+}
