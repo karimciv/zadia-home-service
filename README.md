@@ -11,12 +11,28 @@ Organiser les services, valoriser les compétences, créer des opportunités.
 
 ## Lancer le site en local
 
-```bash
-npm install
-npm run dev
+1. `npm install`
+2. Copier `.env.example` en `.env.local` et remplir les 4 valeurs (Neon, Clerk, CODE_SECRET).
+3. Les tables Neon existent déjà : ne relancez pas la migration. Si le catalogue est vide : `npm run db:catalogue`.
+4. `npm run dev`, puis ouvrir http://localhost:3000.
+
+### Devenir administrateur
+
+Créez votre compte sur le site, ouvrez une fois l'espace client, puis dans Neon (SQL Editor) :
+
+```sql
+update utilisateurs set role = 'admin' where email = 'votre-email';
 ```
 
-Puis ouvrir http://localhost:3000.
+La page `/admin` permet alors de valider les prestataires.
+
+## Les espaces
+
+- `/espace-client` : demander un service, comparer les devis, code de validation, note
+- `/espace-pro` : candidature, demandes disponibles, devis, missions, gains
+- `/admin` : candidatures des prestataires
+
+Règles et accès à la base : `src/lib/metier.ts`.
 
 ## Vérifier avant de publier
 
@@ -33,9 +49,7 @@ npm run build
 
 ## Étapes suivantes
 
-1. Base de données Neon et modèle de données
-2. Connexion avec Clerk (rôles client, prestataire, admin)
-3. Parcours demande, devis, code de validation, note
-4. Paiement Mobile Money
-5. Déploiement Vercel, domaine Cloudflare
-6. Version installable (PWA), puis application native
+1. Déploiement Vercel (mêmes 4 variables), domaine Cloudflare
+2. Paiement Mobile Money
+3. Photos et pièces d'identité (Cloudflare R2)
+4. Notifications, puis version installable (PWA)
