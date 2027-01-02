@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { site } from "@/config/site";
+import { Compte } from "@/components/Compte";
 
 export function Header() {
   return (
@@ -16,14 +18,10 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className="rounded-full bg-brand px-4 py-2 font-semibold text-white hover:bg-brand-dark"
-          >
-            Commander
-          </Link>
         </nav>
 
+        <div className="flex items-center gap-3">
+        <Suspense fallback={null}><Compte /></Suspense>
         {/* Menu mobile sans JavaScript */}
         <details className="relative md:hidden">
           <summary className="cursor-pointer list-none rounded-md border border-line px-3 py-2 text-sm font-semibold">
@@ -41,6 +39,7 @@ export function Header() {
             ))}
           </div>
         </details>
+        </div>
       </div>
     </header>
   );

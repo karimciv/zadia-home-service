@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { frFR } from "@clerk/localizations";
-import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/config/site";
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <body className="flex min-h-screen flex-col">
-        <ClerkProvider localization={frFR}>
+        <ClerkProvider localization={frFR} signInUrl="/connexion" signUpUrl="/inscription">
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

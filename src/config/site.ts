@@ -17,6 +17,8 @@ export const site = {
     { href: "/services", label: "Services" },
     { href: "/abonnements", label: "Abonnements" },
     { href: "/devenir-prestataire", label: "Devenir prestataire" },
+    { href: "/espace-client", label: "Espace client" },
+    { href: "/espace-pro", label: "Espace prestataire" },
     { href: "/contact", label: "Contact" },
   ],
 } as const;

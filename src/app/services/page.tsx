@@ -40,7 +40,7 @@ export default function ServicesPage() {
       </ul>
 
       <div className="mt-12">
-        <Link href="/contact" className="rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark">
+        <Link href="/espace-client/nouvelle" className="rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark">
           Commander un service
         </Link>
       </div>

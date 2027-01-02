@@ -28,7 +28,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/contact"
+              href="/espace-client/nouvelle"
               className="rounded-full bg-accent px-6 py-3 font-bold text-ink hover:bg-amber-400"
             >
               Commander un service

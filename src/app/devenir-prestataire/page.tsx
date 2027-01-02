@@ -61,7 +61,7 @@ export default function DevenirPrestatairePage() {
       </div>
 
       <div className="mt-10">
-        <Link href="/contact" className="rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark">
+        <Link href="/espace-pro" className="rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark">
           Je veux postuler
         </Link>
       </div>
